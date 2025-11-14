@@ -1,0 +1,31 @@
+// Import Firebase scripts (compat mode required for service worker)
+importScripts("https://www.gstatic.com/firebasejs/9.1.3/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/9.1.3/firebase-messaging-compat.js");
+
+// Initialize Firebase using DefaultFirebaseOptions.web
+firebase.initializeApp({
+  apiKey: "AIzaSyAcM30v6BE2qYXkOw3mAuiwEBc2o9V95lw",
+  appId: "1:522713441226:web:db14632f91cc07c999e533",
+  messagingSenderId: "522713441226",
+  projectId: "project-f3623",
+  authDomain: "project-f3623.firebaseapp.com",
+  storageBucket: "project-f3623.firebasestorage.app",
+  measurementId: "G-3BC5X69YTN"
+});
+
+// Initialize Messaging
+const messaging = firebase.messaging();
+
+// Handle background notifications
+messaging.onBackgroundMessage((payload) => {
+  console.log("📩 Background message received: ", payload);
+
+  if (payload.notification) {
+    const { title, body, image } = payload.notification;
+
+    self.registration.showNotification(title, {
+      body: body,
+      icon: image ?? "/icons/Icon-192.png", // optional icon fallback
+    });
+  }
+});
